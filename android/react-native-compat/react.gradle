@@ -1,0 +1,26 @@
+// --- react.gradle compatibility shim for RN 0.73.x ---
+def config = project.hasProperty("react") ? project.react : [:]
+
+def nodeExecutableAndArgs = config.nodeExecutableAndArgs ?: ["node"]
+def entryFile = config.entryFile ?: "index.js"
+def enableHermes = config.enableHermes ?: true
+
+android.applicationVariants.all { variant ->
+    def targetName = variant.name.capitalize()
+    def jsBundleDir = file("$buildDir/generated/assets/react/${variant.dirName}")
+
+    tasks.register("bundle${targetName}JsAndAssets", Exec) {
+        group = "react"
+        description = "Bundles JS for ${variant.name}"
+        workingDir rootDir
+        commandLine nodeExecutableAndArgs + [
+            "node_modules/react-native/cli.js",
+            "bundle",
+            "--platform", "android",
+            "--dev", "false",
+            "--entry-file", entryFile,
+            "--bundle-output", "${jsBundleDir}/index.android.bundle",
+            "--assets-dest", jsBundleDir
+        ]
+    }
+}
