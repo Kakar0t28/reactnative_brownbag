@@ -1,4 +1,10 @@
-apply plugin: "com.android.application"
+// apply plugin: "com.android.application"
+
+plugins {
+    id("com.android.application")
+    id("org.jetbrains.kotlin.android")  // ✅ Required for Kotlin
+}
+
 
 android {
     namespace "com.counterapp"
@@ -10,6 +16,15 @@ android {
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1
         versionName "1.0"
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = "17"
     }
 
     buildTypes {
@@ -26,9 +41,11 @@ android {
 }
 
 dependencies {
-    implementation("com.facebook.react:react-android")
+    // ❌ REMOVE this line:
+    // implementation("com.facebook.react:react-android")
+    implementation("androidx.appcompat:appcompat:1.6.1")
     implementation("androidx.swiperefreshlayout:swiperefreshlayout:1.1.0")
 }
 
-// ✅ This line handles linking and build integration
+// ✅ Integrate React Native build
 apply from: "../react-native-compat/react.gradle"
